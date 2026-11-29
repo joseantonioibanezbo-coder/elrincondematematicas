@@ -1,0 +1,26 @@
+name: Guardia de las páginas de la web
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+permissions:
+  contents: write
+jobs:
+  guardia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Comprobar que ninguna página pierde vídeos, PDF o marcas ✓
+        run: python3 .github/guardia/guardia_web.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Deshacer la pérdida
+        run: |
+          if [ -s restaurados_web.txt ]; then
+            git config user.name "Guardia de la web"
+            git config user.email "joseantonioibanezbo@gmail.com"
+            git add -- '*.html'
+            git commit -m "Guardia: restaura páginas que perdían contenido publicado" -m "$(cat restaurados_web.txt)" -m "Pon el cambio en build.py (al día con la web) y regenera; para quitar algo a propósito, [quitar] en el mensaje del commit."
+            git push
+            echo "::warning::Se han restaurado páginas que perdían contenido: $(cat restaurados_web.txt)"
+          fi
