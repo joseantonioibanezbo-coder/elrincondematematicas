@@ -1,0 +1,25 @@
+{
+ "name": "El rincón de matemáticas",
+ "short_name": "El rincón",
+ "description": "Matemáticas explicadas paso a paso: vídeo lecciones, fichas, exámenes resueltos y juegos.",
+ "lang": "es",
+ "start_url": "./?app=1",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2f5a46",
+ "theme_color": "#2f5a46",
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
