@@ -20,6 +20,7 @@ for f in g('ls-tree','-r','--name-only',ahora).split():
     if f.endswith('.html'): toda |= cosas(g('show',f'{ahora}:{f}'))[0]
 for linea in g('diff','--name-status',antes,ahora,'--','*.html').splitlines():
     est, f = linea.split('\t')[0], linea.split('\t')[-1]
+    if est.startswith('A'): continue  # página nueva: no puede perder nada (9 dic 2026)
     viejo = g('show',f'{antes}:{f}')
     if est.startswith('D'):
         perdido = ['la página entera']
