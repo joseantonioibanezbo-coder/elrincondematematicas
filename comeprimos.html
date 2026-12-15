@@ -253,7 +253,7 @@ a.hecho::after{content:" ✓";color:#1f8a4c;font-weight:700}.prog{margin-left:8p
  <div id="gsend"><label for="gname">Tu apodo para el ranking (nunca tu nombre completo):</label>
  <div class="grow"><input id="gname" maxlength="14" autocomplete="off" placeholder="Ej.: Pitagorín"><button id="gok">Guardar</button></div><p id="gmsg" class="muted"></p></div>
 </div>
-<div class="grk"><h2>🏆 <span id="grt">Top 5</span> · Come primos</h2><ol id="grk"><li class="muted">Cargando…</li></ol></div>
+<div class="grk"><h2>🏆 <span id="grt">Top 10</span> · Come primos</h2><ol id="grk"><li class="muted">Cargando…</li></ol></div>
 <p><a href="entrena.html">← Volver a 🧠 Entrena</a></p>
 </section>
 <script>
@@ -360,7 +360,7 @@ window.addEventListener('resize',size);
 const BAD=/(put|mierd|cabr|gilip|polla|cono|coño|joder|idiot|imbec|subnor|maric|zorr|nazi|fuck|shit)/i;
 async function loadRank(extra){const r=await fetch(RANK+'?level='+LVL+(clase?'&clase='+clase:'')+(extra||''));const d=await r.json();
  $('grk').innerHTML=d.length?d.map(x=>'<li><b>'+String(x.n).replace(/[<>&]/g,'')+'</b> · '+x.s+' primos</li>').join(''):'<li class="muted">Aún nadie. ¡Sé el primero!</li>';}
-$('grt').textContent=clase?'Top 10 de la clase '+clase:'Top 5';
+$('grt').textContent=clase?'Top 10 de la clase '+clase:'Top 10';
 if(RANK)loadRank().catch(()=>{$('grk').innerHTML='<li class="muted">No se pudo cargar el ranking.</li>';});else $('grk').innerHTML='<li class="muted">El ranking se activa muy pronto.</li>';
 $('gok').onclick=async()=>{const n=$('gname').value.trim().replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,14);
  if(n.length<2){$('gmsg').textContent='Escribe un apodo de al menos 2 letras.';return;}if(BAD.test(n)){$('gmsg').textContent='Elige otro apodo, por favor.';return;}
