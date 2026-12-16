@@ -275,6 +275,11 @@ const G={
   return {q:fr(a,b)+' : '+fr(c,d),a:red(a*d,b*c),why:'Producto cruzado: '+fr(a+'·'+d,b+'·'+c)+' = '+frs(a*d,b*c)};}},
  fr_comb:{t:'Operaciones combinadas con fracciones',fr:1,g(){const b=pick([2,3,4,5,6]),d=pick([2,3,4,5,6]),g=pick([2,3,4,6]),a=irr(b,5),c=irr(d,5),e=irr(g,5);const [pn,pd]=red(c*e,d*g),m=b*pd/gcd(b,pd),N=a*m/b+pn*m/pd;
   return {q:fr(a,b)+' + '+fr(c,d)+' · '+fr(e,g),a:red(N,m),why:'Primero el producto: '+frs(pn,pd)+' · después '+fr(a,b)+' + '+frs(pn,pd)+' = '+frs(N,m)};}},
+ mix1:{t:'Mezcla de operaciones',fr:1,dur:120,g(){const r=Math.random();
+  if(r<.22)return G.enteros_sr.g();if(r<.44)return G.enteros_md.g();if(r<.6)return G.potencias.g();if(r<.78){const c=G.fr_simpl.g();c.lab='Simplifica';return c;}
+  const L=[[2,0],[2,1],[2,2],[2,3],[2,4],[2,5],[2,6],[3,0],[3,1],[3,2],[3,3],[3,4],[4,2],[4,3],[5,0],[5,1],[5,2],[5,3],[6,2],[7,2],[8,2],[9,2],[10,2],[10,3],[10,4]],[b,e]=pick(L),v=Math.pow(b,e);
+  const why=e===0?'Todo número elevado a 0 da 1 → '+v:(e===1?'Un número elevado a 1 es el mismo número → '+v:'Multiplicamos la base '+b+' por sí misma '+e+' veces: '+Array(e).fill(b).join('·')+' = '+v);
+  return {q:b+'<sup>'+e+'</sup>',a:v,why};}},
  mono:{t:'Operaciones con monomios',mono:1,dur:90,g(){return monoG();}},
  mono2:{t:'Operaciones sencillas con monomios',mono:1,dur:90,g(){return monoG2();}},
  suces:{t:'Sucesiones y progresiones',mix:1,fr:1,dur:180,intro:'<b>✏️ Coge papel y lápiz</b><p>En este juego hay que hacer cuentas: <b>ten a mano papel y lápiz</b> antes de empezar.</p><p>Tienes <b>3 minutos</b>. Unas preguntas se responden con el teclado (las fracciones, con la tecla <b>/</b>) y otras eligiendo una opción.</p><button id="gempieza">¡Empezar!</button>',g(){return sucG();}},
@@ -426,14 +431,14 @@ function mdE(st){
 function mc([q,ok,bad,why]){const o=[ok,...bad].sort(()=>Math.random()-.5);return {q,a:ok,opts:o,why};}
 // Cada curso, por campos. Un juego nuevo se añade a su campo y a NUEVO con su fecha (sale «NUEVO» 21 días).
 const CUR=[['🎒 Primaria',[['🔢 Números',['tablas','prim_sr','@comeprimos']]]],
- ['1º ESO',[['🔢 Números',['enteros_sr','enteros_md','potencias','fr_simpl','@comeprimos']]]],
+ ['1º ESO',[['🔢 Números',['mix1','enteros_sr','enteros_md','potencias','fr_simpl','@comeprimos']]]],
  ['2º ESO',[['🔢 Números',['enteros_jer','fr_sr','fr_md','potencias']],['🔤 Álgebra',['mono2']]]],
  ['3º ESO',[['🔢 Números',['fr_sr','fr_md','fr_comb','raices']],['🔤 Álgebra',['mono','suces']]]],
  ['4º ESO',[['🔢 Números',['fr_comb','raices','enteros_jer']]]],
  ['🎓 1º Bachillerato',[['📈 Análisis',['deriv']]]],
  ['🎓 2º Bachillerato',[['🔤 Álgebra',['matdet']],['📈 Análisis',['deriv','integ']]]]];
 const LINK={comeprimos:['👾 Come primos','comeprimos.html']};
-const NUEVO={matdet:'2026-11-28',mono2:'2026-11-27',suces:'2026-11-27',mono:'2026-11-26',comeprimos:'2026-11-25'};
+const NUEVO={mix1:'2026-12-16',matdet:'2026-11-28',mono2:'2026-11-27',suces:'2026-11-27',mono:'2026-11-26',comeprimos:'2026-11-25'};
 const esNuevo=id=>NUEVO[id]&&(Date.now()-new Date(NUEVO[id]).getTime())<21*864e5;
 const bot=l=>{const n=l[0]==='@',id=n?l.slice(1):l,tag=esNuevo(id)?'<span class="gnw">NUEVO</span>':'',cl=esNuevo(id)?' class="gnv"':'';
  return n?'<a'+cl+' href="'+LINK[id][1]+'">'+LINK[id][0]+tag+'</a>':'<button'+cl+' data-l="'+l+'">'+G[l].t+tag+'</button>';};
