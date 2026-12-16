@@ -1,0 +1,29 @@
+# El rincón de matemáticas
+
+> Web gratuita de matemáticas de José Antonio Ibáñez, profesor de Matemáticas en Murcia (España): vídeo lecciones paso a paso, exámenes resueltos en vídeo, fichas, tareas con los ejercicios resueltos y juegos de cálculo mental, de 4º de Primaria a 2º de Bachillerato, PAU y oposiciones. En español, sin registro y sin anuncios.
+
+Los cursos siguen el sistema educativo de España. Equivalencias: 1º-4º ESO = 1º-3º de secundaria y 1º de preparatoria en México, 7º-10º grado en Colombia; 1º y 2º de Bachillerato = 2º y 3º de preparatoria en México, 11º grado y preuniversitario en Colombia. Tabla completa por países en https://elrincondematematicas.es/paises.html
+
+## Cursos
+- [Primaria (4º, 5º y 6º)](https://elrincondematematicas.es/primaria.html): lecciones en vídeo, fichas y exámenes resueltos
+- [ESO (1º a 4º)](https://elrincondematematicas.es/eso.html): números, fracciones, álgebra, ecuaciones, sistemas, funciones; vídeos, fichas, tareas y exámenes por unidades
+- [Bachillerato (Ciencias y Ciencias Sociales)](https://elrincondematematicas.es/bachillerato.html): matrices, determinantes, sistemas, vectores, rectas y planos, ecuaciones e inecuaciones
+- [PAU Murcia](https://elrincondematematicas.es/pau.html): exámenes de Matemáticas II y de Matemáticas Aplicadas a las CC. SS. resueltos en vídeo, con cuadernillo en PDF
+- [Oposiciones de Matemáticas](https://elrincondematematicas.es/oposiciones.html): problemas de oposiciones de secundaria resueltos
+
+## Para cada país
+- [¿De qué país eres?](https://elrincondematematicas.es/paises.html): equivalencia de cursos con México, Colombia, Perú, Chile, Argentina, Ecuador y Venezuela
+- [Examen de ingreso al bachillerato UNAM e IPN (México)](https://elrincondematematicas.es/examen-admision-bachillerato.html): matemáticas resueltas
+
+## Practicar
+- [Entrena](https://elrincondematematicas.es/entrena.html): cálculo mental por cursos con ranking y modo clase
+- [Come primos](https://elrincondematematicas.es/comeprimos.html): juego de números primos
+- [Curiosidades](https://elrincondematematicas.es/curiosidades.html): matemáticas de la vida real en vídeos cortos
+- [Buscador](https://elrincondematematicas.es/buscar.html): busca un tema o un vídeo
+
+## Profesorado
+- [Profesorado](https://elrincondematematicas.es/profesorado.html): modelos de examen A y B en PDF y Word y herramientas digitales para el aula
+
+## Contacto
+- Canal de YouTube: https://www.youtube.com/@Elrinc%C3%B3ndematem%C3%A1ticas
+- Correo: contacto@elrincondematematicas.es (resuelvo en vídeo ejercicios que me envían)
