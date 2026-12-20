@@ -11,6 +11,11 @@ Los cursos siguen el sistema educativo de España. Equivalencias: 1º-4º ESO = 
 - [PAU Murcia](https://elrincondematematicas.es/pau.html): exámenes de Matemáticas II y de Matemáticas Aplicadas a las CC. SS. resueltos en vídeo, con cuadernillo en PDF
 - [Oposiciones de Matemáticas](https://elrincondematematicas.es/oposiciones.html): problemas de oposiciones de secundaria resueltos
 
+## Temas con fórmulas y ejercicios resueltos
+- [Progresiones aritméticas y geométricas](https://elrincondematematicas.es/progresiones.html): término general, sumas e interés compuesto
+- [Polinomios](https://elrincondematematicas.es/polinomios.html): productos notables, Ruffini y factorización
+- [Fracciones](https://elrincondematematicas.es/fracciones.html): operaciones y problemas
+
 ## Para cada país
 - [¿De qué país eres?](https://elrincondematematicas.es/paises.html): equivalencia de cursos con México, Colombia, Perú, Chile, Argentina, Ecuador y Venezuela
 - [Examen de ingreso al bachillerato UNAM e IPN (México)](https://elrincondematematicas.es/examen-admision-bachillerato.html): matemáticas resueltas
