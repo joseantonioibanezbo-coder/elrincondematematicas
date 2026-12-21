@@ -263,7 +263,7 @@ const U=window.BUZ_URL;const $=id=>document.getElementById(id);
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/\n/g,'<br>');
 let cid='';try{cid=localStorage.getItem('bz_cid')||'';if(!cid){cid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');localStorage.setItem('bz_cid',cid)}const n=localStorage.getItem('bz_nom');if(n)$('bzn').value=n}catch(e){cid='x'+Math.random().toString(36).slice(2,14)}
 const ERR={nombre:'Escribe solo tu nombre de pila (letras, de 2 a 20).',texto:'Escribe un poco más tu mensaje.',muchos:'Has enviado varios mensajes seguidos. Espera un rato, por favor.',hilo:'Esa conversación ya no admite respuestas.'};
-function fecha(f){const d=String(f).slice(0,10).split('-');return d.length===3?(+d[2])+'/'+(+d[1])+'/'+d[0]:''}
+function fecha(f){const s=String(f||''),m=s.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return (+m[3])+'/'+(+m[2])+'/'+m[1];const t=new Date(s);return isNaN(t)?'':t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear()}
 function video(v){if(!v)return'';return '<a class="bz-v" href="'+esc(v)+'" target="_blank" rel="noopener">▶️ Ver el vídeo</a>'}
 function msg(m,yo){let h='<p class="bz-q"><b>'+esc(m.nombre)+'</b>'+(m.curso?' · '+esc(m.curso):'')+' <span class="bz-meta">'+fecha(m.fecha)+'</span><br>'+esc(m.texto)+'</p>';
  if(m.resp||m.video)h+='<div class="bz-a"><b>José Antonio responde:</b><br>'+esc(m.resp)+(m.video?'<br>'+video(m.video):'')+'</div>';return h}
