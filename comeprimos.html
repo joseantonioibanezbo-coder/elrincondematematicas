@@ -258,7 +258,7 @@ a.hecho::after{content:" ✓";color:#1f8a4c;font-weight:700}.prog{margin-left:8p
 </section>
 <script>
 (()=>{
-const $=i=>document.getElementById(i),RANK=window.RANK_URL||'',LVL='comeprimos';
+const $=i=>document.getElementById(i),RANK=window.RANK_URL||'',LVL='comeprimos';let TK='';function pideTk(){TK='';if(RANK)fetch(RANK+'?action=tk&level='+LVL).then(r=>r.json()).then(d=>{if(d&&d.tk)TK=d.tk;}).catch(()=>{});}
 const MAZE=["###############","#......#......#","#.##.#.#.#.##.#","#....#...#....#","##.#.##.##.#.##","#..#.......#..#","#.##.#...#.##.#","#......#......#","#.###.###.###.#","#...#.....#...#","###.#.#.#.#.###","#.....#.#.....#","#.###.....###.#","#...#.###.#...#","#.#.........#.#","#.#.##.#.##.#.#","#......#......#","###############"];
 const W=MAZE[0].length,H=MAZE.length,DX=[0,1,0,-1],DY=[-1,0,1,0];
 const wall=(x,y)=>x<0||y<0||x>=W||y>=H||MAZE[y][x]==='#';
@@ -293,7 +293,7 @@ function bfs(){dist=Array.from({length:H},()=>Array(W).fill(99));const q=[[pl.x,
  while(q.length){const[x,y]=q.shift();for(let d=0;d<4;d++){const a=x+DX[d],b=y+DY[d];if(!wall(a,b)&&dist[b][a]>dist[y][x]+1){dist[b][a]=dist[y][x]+1;q.push([a,b]);}}}}
 function msg(t,c){$('cpmsg').innerHTML=t;$('cpmsg').className='cpmsg '+(c||'');}
 function hud(){$('cpv').textContent=lives;$('cpn').textContent=level;$('cps').textContent=score;}
-function start(){$('gend').style.display='none';try{$('cpbar').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}lives=3;level=1;score=0;msg('&nbsp;');board();reset();hud();inv=1;run();}
+function start(){pideTk();$('gend').style.display='none';try{$('cpbar').scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}lives=3;level=1;score=0;msg('&nbsp;');board();reset();hud();inv=1;run();}
 function run(){state='play';$('cpov').style.display='none';$('cpp').textContent='⏸';last=performance.now();requestAnimationFrame(loop);}
 function pause(){if(state!=='play')return;state='pause';$('cpp').textContent='▶';ov('Pausa','<p>Pulsa para seguir.</p>','▶ Seguir',run);}
 function ov(t,h,b,fn){$('cpov').innerHTML='<h2>'+t+'</h2>'+h+'<button id="cpgo">'+b+'</button>';$('cpov').style.display='flex';$('cpgo').onclick=fn;}
@@ -358,14 +358,15 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 window.addEventListener('resize',size);
 // ranking (la misma hoja que Entrena)
 const BAD=/(put|mierd|cabr|gilip|polla|cono|coño|joder|idiot|imbec|subnor|maric|zorr|nazi|fuck|shit)/i;
-async function loadRank(extra){const r=await fetch(RANK+'?level='+LVL+(clase?'&clase='+clase:'')+(extra||''));const d=await r.json();
- $('grk').innerHTML=d.length?d.map(x=>'<li><b>'+String(x.n).replace(/[<>&]/g,'')+'</b> · '+x.s+' primos</li>').join(''):'<li class="muted">Aún nadie. ¡Sé el primero!</li>';}
+const NOGUARDA={billete:'No se ha guardado: esta partida no está registrada (¿se cortó internet al empezar?). Juega otra y vuelve a intentarlo.',tiempo:'No se ha guardado: la partida ha sido demasiado corta.',imposible:'No se ha guardado: esa puntuación no es posible en ese tiempo.',datos:'No se ha guardado. Inténtalo de nuevo.'};
+async function loadRank(extra){const r=await fetch(RANK+'?level='+LVL+(clase?'&clase='+clase:'')+(extra||''));let d=await r.json(),err='';if(d&&!Array.isArray(d)){err=d.err||'datos';d=d.top||[];}
+ $('grk').innerHTML=d.length?d.map(x=>'<li><b>'+String(x.n).replace(/[<>&]/g,'')+'</b> · '+x.s+' primos</li>').join(''):'<li class="muted">Aún nadie. ¡Sé el primero!</li>';return err;}
 $('grt').textContent=clase?'Top 10 de la clase '+clase:'Top 10';
 if(RANK)loadRank().catch(()=>{$('grk').innerHTML='<li class="muted">No se pudo cargar el ranking.</li>';});else $('grk').innerHTML='<li class="muted">El ranking se activa muy pronto.</li>';
 $('gok').onclick=async()=>{const n=$('gname').value.trim().replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,14);
  if(n.length<2){$('gmsg').textContent='Escribe un apodo de al menos 2 letras.';return;}if(BAD.test(n)){$('gmsg').textContent='Elige otro apodo, por favor.';return;}
  try{localStorage.setItem('erm_name',n);}catch(e){}$('gok').disabled=true;$('gmsg').textContent='Guardando…';
- try{await loadRank('&action=add&name='+encodeURIComponent(n)+'&score='+Math.min(score,120));$('gmsg').textContent='¡Guardado! ✔';$('gsend').hidden=true;}catch(e){$('gmsg').textContent='No se pudo guardar. Inténtalo más tarde.';}$('gok').disabled=false;};
+ try{const e=await loadRank('&action=add&name='+encodeURIComponent(n)+'&score='+Math.min(score,120)+'&tk='+TK);$('gmsg').textContent=e?(NOGUARDA[e]||NOGUARDA.datos):'¡Guardado! ✔';$('gsend').hidden=true;if(!e)TK='';}catch(e){$('gmsg').textContent='No se pudo guardar. Inténtalo más tarde.';}$('gok').disabled=false;};
 if(matchMedia('(pointer:fine)').matches&&!('ontouchstart' in window))$('cppad').classList.add('off');
 size();
 })();
