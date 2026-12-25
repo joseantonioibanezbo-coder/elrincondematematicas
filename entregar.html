@@ -233,8 +233,10 @@ a.hecho::after{content:" ✓";color:#1f8a4c;font-weight:700}.prog{margin-left:8p
 <p>Sube aquí el <b>PDF</b> de tu tarea. <b>Solo lo ve tu profesor</b>: no se publica en ningún sitio.</p>
 <div id="enHechas"></div>
 <div class="caja">
+<label for="enG">Tu grupo</label>
+<select id="enG"><option value="">Cargando grupos…</option></select>
 <label for="enT">Tarea</label>
-<select id="enT"><option value="">Cargando tareas…</option></select>
+<select id="enT" disabled><option value="">Primero elige tu grupo</option></select>
 <p id="enPlazo" class="nota"></p>
 <label>¿Qué entregas?</label>
 <div class="tipos"><label class="tp"><input type="radio" name="enTp" value="tarea" checked> 📘 La tarea completa</label><label class="tp"><input type="radio" name="enTp" value="rect"> ✏️ Las rectificaciones</label></div>
@@ -259,12 +261,21 @@ $('enNre').value=ls.get('en_nre')||'';
 function plazo(h){const m=String(h).match(/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/);return m?('Plazo: hasta el '+(+m[3])+'/'+(+m[2])+' a las '+m[4]+':'+m[5]):'';}
 function hechas(){let H=[];try{H=JSON.parse(ls.get('en_hechas')||'[]')}catch(e){}$('enHechas').innerHTML=H.slice(-3).reverse().map(h=>'<div class="hecha">✅ <b>'+h.t.replace(/[<>&]/g,'')+'</b> entregada el '+h.f+'</div>').join('');}
 hechas();
-fetch(U+'?action=ent_list').then(r=>r.json()).then(d=>{T=(d&&d.tareas)||[];const s=$('enT');
- if(!T.length){s.innerHTML='<option value="">No hay tareas abiertas ahora mismo</option>';return;}
- const cs=[...new Set(T.map(t=>t.curso))];s.innerHTML='<option value="">Elige tu tarea…</option>'+cs.map(c=>'<optgroup label="'+c+'">'+T.filter(t=>t.curso===c).map(t=>'<option value="'+t.cod+'">'+t.titulo+'</option>').join('')+'</optgroup>').join('');
- const u=new URLSearchParams(location.search).get('tarea');if(u&&T.some(t=>t.cod===u.toUpperCase())){s.value=u.toUpperCase();s.onchange();}
-}).catch(()=>{$('enT').innerHTML='<option value="">No se han podido cargar las tareas. Recarga la página.</option>';});
+// 26 dic 2026 (José Antonio): primero el grupo y después solo sus tareas. ?curso=3 (botón de cada curso) deja solo los grupos de ese curso; ?tarea=CÓDIGO la elige ya. El grupo se recuerda en el móvil.
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function verTareas(){const g=$('enG').value,s=$('enT');s.disabled=!g;
+ s.innerHTML='<option value="">'+(g?'Elige tu tarea…':'Primero elige tu grupo')+'</option>'+T.filter(t=>t.curso===g).map(t=>'<option value="'+esc(t.cod)+'">'+esc(t.titulo)+'</option>').join('');$('enPlazo').textContent='';}
+$('enG').onchange=()=>{verTareas();if($('enG').value)ls.set('en_grupo',$('enG').value);};
 $('enT').onchange=()=>{const t=T.find(x=>x.cod===$('enT').value);$('enPlazo').textContent=t?plazo(t.hasta):'';};
+fetch(U+'?action=ent_list').then(r=>r.json()).then(d=>{T=(d&&d.tareas)||[];const s=$('enG');
+ if(!T.length){s.innerHTML='<option value="">No hay tareas abiertas ahora mismo</option>';return;}
+ T.sort((a,b)=>a.titulo.localeCompare(b.titulo,'es',{numeric:true}));
+ const P=new URLSearchParams(location.search),c=P.get('curso'),u=T.find(t=>t.cod===String(P.get('tarea')||'').toUpperCase());
+ let cs=[...new Set(T.map(t=>t.curso))].sort();const f=c?cs.filter(x=>x.charAt(0)===c.charAt(0)):[];if(f.length)cs=f;if(u&&!cs.includes(u.curso))cs.push(u.curso);
+ s.innerHTML='<option value="">Elige tu grupo…</option>'+cs.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ const g=u?u.curso:cs.length===1?cs[0]:ls.get('en_grupo');if(g&&cs.includes(g))s.value=g;verTareas();
+ if(u){$('enT').value=u.cod;$('enT').onchange();}
+}).catch(()=>{$('enG').innerHTML='<option value="">No se han podido cargar las tareas. Recarga la página.</option>';});
 $('enAdd').onclick=()=>$('enF').click();
 function pinta(){$('enFotos').innerHTML='';F.forEach((f,i)=>{const d=document.createElement('div');d.innerHTML=f.type==='application/pdf'?'📄<br>'+f.name.slice(0,20):'<img alt="">';if(f.url)d.querySelector('img').src=f.url;const b=document.createElement('button');b.textContent='×';b.title='Quitar';b.onclick=()=>{F.splice(i,1);pinta();};d.appendChild(b);$('enFotos').appendChild(d);});}
 function aJpeg(file){return new Promise((ok,ko)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const M=1800,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok({type:'image/jpeg',b64:c.toDataURL('image/jpeg',.82).split(',')[1],url:u,name:file.name});};im.onerror=()=>ko(new Error('img'));im.src=u;});}
@@ -273,9 +284,9 @@ $('enF').onchange=async e=>{const f=e.target.files[0];e.target.value='';$('enMsg
  if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name)){m.className='msg ko';m.textContent='Tiene que ser un PDF. Si tienes fotos, escanéalas en un PDF (app de Google Drive → ＋ → Escanear).';return;}
  if(f.size>15e6){m.className='msg ko';m.textContent='El PDF es demasiado grande (máximo 15 MB). Escanéalo con menos calidad.';return;}
  try{F=[await aB64(f)];}catch(x){m.className='msg ko';m.textContent='No se ha podido leer el PDF.';}pinta();};
-const ERR={nre_grupo:'Ese NRE no está en la lista de este grupo. Revisa el número y la tarea.',tarea:'Elige la tarea.',plazo:'El plazo de esta tarea ya ha terminado: no se puede entregar.',nre:'Revisa tu NRE: solo números.',nombre:'Escribe tu nombre y al menos un apellido.',archivos:'Elige el PDF de la tarea.',muchas:'Has entregado muchas veces seguidas. Espera un rato.',tipo:'Solo se puede subir un PDF.',grande:'Los archivos pesan demasiado. Sube menos fotos o un PDF más pequeño.',drive:'No se ha podido guardar. Inténtalo de nuevo en un momento.'};
+const ERR={grupo:'Elige tu grupo.',nre_grupo:'Ese NRE no está en la lista de este grupo. Revisa el número y la tarea.',tarea:'Elige la tarea.',plazo:'El plazo de esta tarea ya ha terminado: no se puede entregar.',nre:'Revisa tu NRE: solo números.',nombre:'Escribe tu nombre y al menos un apellido.',archivos:'Elige el PDF de la tarea.',muchas:'Has entregado muchas veces seguidas. Espera un rato.',tipo:'Solo se puede subir un PDF.',grande:'Los archivos pesan demasiado. Sube menos fotos o un PDF más pequeño.',drive:'No se ha podido guardar. Inténtalo de nuevo en un momento.'};
 $('enGo').onclick=async()=>{const m=$('enMsg'),t=$('enT').value,nre=$('enNre').value.replace(/\s/g,'');
- const bad=!t?'tarea':!/^\d{5,10}$/.test(nre)?'nre':(!F.length?'archivos':'');
+ const bad=!$('enG').value?'grupo':!t?'tarea':!/^\d{5,10}$/.test(nre)?'nre':(!F.length?'archivos':'');
  if(bad){m.className='msg ko';m.textContent=ERR[bad];return;}
  ls.set('en_nre',nre);$('enGo').disabled=true;m.className='msg';m.textContent='Subiendo… no cierres la página.';
  try{const r=await fetch(U,{method:'POST',body:JSON.stringify({action:'ent_add',tarea:t,nre:nre,tipo:(document.querySelector('input[name=enTp]:checked')||{}).value,files:F.map(f=>({type:f.type,b64:f.b64}))})});const d=await r.json();
