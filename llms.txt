@@ -23,6 +23,7 @@ Los cursos siguen el sistema educativo de España. Equivalencias: 1º-4º ESO = 
 ## Practicar
 - [Entrena](https://elrincondematematicas.es/entrena.html): cálculo mental por cursos con ranking y modo clase
 - [Come primos](https://elrincondematematicas.es/comeprimos.html): juego de números primos
+- [¿Y esto para qué sirve?](https://elrincondematematicas.es/para-que-sirve.html): para qué se usa en la vida real cada concepto, en vídeos cortos
 - [Curiosidades](https://elrincondematematicas.es/curiosidades.html): matemáticas de la vida real en vídeos cortos
 - [Buscador](https://elrincondematematicas.es/buscar.html): busca un tema o un vídeo
 
