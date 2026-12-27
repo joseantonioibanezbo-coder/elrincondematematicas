@@ -1,0 +1,42 @@
+# Registro de fichas y Pinterest (27 dic 2026). Una línea por ficha: pdf | estado | id del pin
+# publicado = pin hecho · anterior = ya estaba en la web el 27 dic (no se publica como nueva)
+pdf/1bach-u1-ficha-numeros-reales.pdf | anterior | 
+pdf/1bach-u2-ficha-ecuaciones-e-inecuaciones.pdf | anterior | 
+pdf/1bach-u3-ficha-sistemas.pdf | anterior | 
+pdf/1bachccss-u1-ficha-numeros-reales.pdf | anterior | 
+pdf/1bachccss-u2-ficha-aritmetica-mercantil.pdf | anterior | 
+pdf/1eso-u0-ficha-el-numero-natural.pdf | anterior | 
+pdf/1eso-u1-ficha-potencias-y-divisibilidad.pdf | anterior | 
+pdf/1eso-u2-ficha-numeros-enteros.pdf | anterior | 
+pdf/1eso-u3-ficha-fracciones.pdf | publicado | 247979523229993422
+pdf/1eso-u4-ficha-numeros-decimales.pdf | anterior | 
+pdf/1eso-u5-ficha-algebra.pdf | publicado | 247979523229993426
+pdf/2bach-u1-ficha-matrices.pdf | publicado | 247979523229993449
+pdf/2bach-u2-ficha-determinantes.pdf | anterior | 
+pdf/2bach-u3-ficha-sistemas.pdf | anterior | 
+pdf/2bach-u4-ficha-vectores.pdf | anterior | 
+pdf/2bachccss-u1-ficha-matrices.pdf | anterior | 
+pdf/2bachccss-u2-ficha-determinantes.pdf | anterior | 
+pdf/2eso-u1-ficha-numeros-enteros.pdf | anterior | 
+pdf/2eso-u2-ficha-fracciones-y-decimales.pdf | anterior | 
+pdf/2eso-u3-ficha-potencias-y-raices.pdf | anterior | 
+pdf/2eso-u4-ficha-expresiones-algebraicas.pdf | publicado | 247979523229993428
+pdf/3eso-u1-ficha-numeros-racionales.pdf | anterior | 
+pdf/3eso-u2-ficha-potencias-y-raices.pdf | anterior | 
+pdf/3eso-u3-ficha-progresiones.pdf | publicado | 247979523229993433
+pdf/3eso-u4-ficha-polinomios.pdf | publicado | 247979523229993437
+pdf/3eso-u5-ficha-ecuaciones.pdf | publicado | 247979523229993378
+pdf/4prim-u1-ficha-numeros-de-cuatro-y-cinco-cifras.pdf | anterior | 
+pdf/4prim-u2-ficha-sumas-y-restas.pdf | anterior | 
+pdf/4prim-u3-ficha-la-multiplicacion.pdf | anterior | 
+pdf/4prim-u4-ficha-angulos-y-poligonos.pdf | anterior | 
+pdf/4prim-u5-ficha-la-division.pdf | publicado | 247979523229993439
+pdf/5prim-u1-ficha-los-numeros-naturales.pdf | anterior | 
+pdf/5prim-u2-ficha-la-multiplicacion-y-las-potencias.pdf | anterior | 
+pdf/5prim-u3-ficha-la-division.pdf | anterior | 
+pdf/5prim-u4-ficha-las-figuras-geometricas.pdf | anterior | 
+pdf/5prim-u5-ficha-las-fracciones.pdf | publicado | 247979523229993442
+pdf/6prim-u1-ficha-los-numeros-naturales.pdf | anterior | 
+pdf/6prim-u2-ficha-divisibilidad.pdf | anterior | 
+pdf/6prim-u3-ficha-numeros-enteros.pdf | publicado | 247979523229993443
+pdf/6prim-u4-ficha-angulos-movimientos-y-semejanza.pdf | anterior | 
