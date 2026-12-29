@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>El número del día: juego de cálculo diario · El rincón de matemáticas</title><meta name="description" content="Cuatro números, las cuatro operaciones y una luna a la que llegar. Tres retos nuevos cada día, gratis y con clasificación mundial."><link rel="canonical" href="numero-del-dia.html"><link rel="icon" href="img/avatar.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#1c4a78"><meta property="og:type" content="website"><meta property="og:site_name" content="El rincón de matemáticas"><meta property="og:title" content="El número del día: juego de cálculo diario"><meta property="og:description" content="Cuatro números, las cuatro operaciones y una luna a la que llegar. Tres retos nuevos cada día, gratis y con clasificación mundial."><meta property="og:image" content="https://elrincondematematicas.es/img/numero-del-dia.jpg"><meta property="og:url" content="https://elrincondematematicas.es/numero-del-dia.html"><meta name="twitter:card" content="summary_large_image">
+<title>El número del día: juego de cálculo diario · El rincón de matemáticas</title><meta name="description" content="Cuatro números, las cuatro operaciones y una luna a la que llegar. Cada día, tres retos nuevos: fácil, medio y difícil. Gratis y con clasificación mundial."><link rel="canonical" href="numero-del-dia.html"><link rel="icon" href="img/avatar.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="theme-color" content="#1c4a78"><meta property="og:type" content="website"><meta property="og:site_name" content="El rincón de matemáticas"><meta property="og:title" content="El número del día: juego de cálculo diario"><meta property="og:description" content="Cuatro números, las cuatro operaciones y una luna a la que llegar. Cada día, tres retos nuevos: fácil, medio y difícil. Gratis y con clasificación mundial."><meta property="og:image" content="https://elrincondematematicas.es/img/numero-del-dia.jpg"><meta property="og:url" content="https://elrincondematematicas.es/numero-del-dia.html"><meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Bri;src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800}
 @font-face{font-family:Atk;src:url(fonts/atk-400.woff2) format("woff2");font-weight:400}
@@ -102,7 +102,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 #give{display:block;margin:12px auto 0;min-height:44px;background:none;text-decoration:underline;color:var(--soft);padding:0 12px}
 </style>
 <main>
-<div id="cta" hidden><p>Raspas sale hacia la luna el <b>1 de enero a las 00:00</b></p><div class="nums" id="cn" role="timer"></div><button class="b y" id="mus" aria-pressed="false">🎵 Pon música a la espera</button><p id="cp">Hora de España. Tres retos nuevos cada día, gratis y con clasificación mundial.</p></div>
+<div id="cta" hidden><p>Raspas sale hacia la luna el <b>1 de enero a las 00:00</b><small>hora de España</small></p><div class="nums" id="cn" role="timer"></div><button class="b y" id="mus" aria-pressed="false">🎵 Pon música a la espera</button><p id="cp">Cada día, tres retos nuevos: uno fácil, uno medio y uno difícil. Gratis y con clasificación mundial.</p></div>
 <div class="lv" id="lv" role="group" aria-label="Nivel"></div>
 <div id="gate" hidden><p>Llega al número de la luna con cuatro números y las cuatro operaciones.</p><button class="b y" id="go">¡Empezar!</button><p id="gm">El reloj corre desde que tocas el botón.</p></div>
 <div id="play">
@@ -154,7 +154,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 <button id="volver" hidden>Volver al reto de hoy</button>
 
 <style>
-#cta{text-align:center;padding:22px 0 6px}#cta p{margin:0 auto 18px;font-size:20px;text-wrap:balance}#cta p b{display:block;font:800 28px/1.25 Bri,sans-serif;color:var(--win)}#cta .nums{grid-template-columns:repeat(4,1fr)}#cta .nums b{font-size:32px;font-variant-numeric:tabular-nums}#mus{width:100%;margin-top:14px;min-height:56px}#cta #cp{font-size:16px;color:var(--soft);margin:14px auto 0}
+#cta{text-align:center;padding:22px 0 6px}#cta p{margin:0 auto 18px;font-size:20px;text-wrap:balance}#cta p b{display:block;font:800 28px/1.25 Bri,sans-serif;color:var(--win)}#cta .nums{grid-template-columns:repeat(4,1fr)}#cta .nums b{font-size:32px;font-variant-numeric:tabular-nums}#cta small{display:block;font-size:16px;color:var(--soft)}#mus{width:100%;margin-top:14px;min-height:56px}#cta #cp{font-size:16px;color:var(--soft);margin:14px auto 0}
 #gate{text-align:center;padding:26px 8px 4px}#gate p{margin:0 auto 18px;max-width:22em;font-size:19px;text-wrap:balance}#gate .b{width:100%;max-width:340px;min-height:62px;font:800 24px/1 Bri,sans-serif}#gate #gm{margin:14px auto 0;font-size:15px;color:var(--soft)}
 #ins{background:var(--wall2);border-radius:12px;padding:16px;text-align:left;margin-top:12px}#ins p{font:800 20px/1.2 Bri,sans-serif;margin:0 0 10px}#ins label{display:block;font-size:15px;color:var(--soft);margin:8px 0 4px}
 #ins input,#ins select{width:100%;min-height:48px;border:0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font:17px Atk,sans-serif}#ins input:focus-visible,#ins select:focus-visible{outline:3px solid var(--pink)}
@@ -180,7 +180,7 @@ details li{margin:6px 0}
 <li>Las restas no pueden dar negativo y las divisiones tienen que ser exactas.</li>
 <li>Tres estrellas si lo haces sin pistas, dos con una pista y una con dos o más. </li>
 <li>En la clasificación, cada estrella vale 1 punto en el fácil, 2 en el medio y 3 en el difícil: 18 puntos como mucho al día. Si hay empate, gana quien haya tardado menos. La del mes suma todos los días y empieza de cero cada mes.</li>
-<li>Hay tres retos nuevos cada día a las 12 de la noche, hora de España. Son los mismos para todo el mundo.</li>
+<li>Cada día hay tres retos nuevos: uno fácil, uno medio y uno difícil. Cambian a las 12 de la noche, hora de España. Son los mismos para todo el mundo.</li>
 </ul></details>
 <p id="test" hidden>Versión de prueba. <button id="again">Borrar y volver a empezar</button></p>
 <footer id="pie"><a href="entrena.html">Más juegos de matemáticas</a><a href="https://www.youtube.com/@Elrinc%C3%B3ndematem%C3%A1ticas?sub_confirmation=1" target="_blank" rel="noopener">Canal de YouTube</a></footer>
