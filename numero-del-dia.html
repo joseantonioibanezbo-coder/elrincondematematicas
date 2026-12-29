@@ -102,7 +102,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 #give{display:block;margin:12px auto 0;min-height:44px;background:none;text-decoration:underline;color:var(--soft);padding:0 12px}
 </style>
 <main>
-<div id="cta" hidden><p>Raspas sale hacia la luna el <b>1 de enero a las 00:00</b></p><div class="nums" id="cn" role="timer"></div><p id="cp">Hora de España. Tres retos nuevos cada día, gratis y con clasificación mundial.</p></div>
+<div id="cta" hidden><p>Raspas sale hacia la luna el <b>1 de enero a las 00:00</b></p><div class="nums" id="cn" role="timer"></div><button class="b y" id="mus" aria-pressed="false">🎵 Pon música a la espera</button><p id="cp">Hora de España. Tres retos nuevos cada día, gratis y con clasificación mundial.</p></div>
 <div class="lv" id="lv" role="group" aria-label="Nivel"></div>
 <div id="gate" hidden><p>Llega al número de la luna con cuatro números y las cuatro operaciones.</p><button class="b y" id="go">¡Empezar!</button><p id="gm">El reloj corre desde que tocas el botón.</p></div>
 <div id="play">
@@ -154,7 +154,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 <button id="volver" hidden>Volver al reto de hoy</button>
 
 <style>
-#cta{text-align:center;padding:22px 0 6px}#cta p{margin:0 auto 18px;font-size:20px;text-wrap:balance}#cta p b{display:block;font:800 28px/1.25 Bri,sans-serif;color:var(--win)}#cta .nums{grid-template-columns:repeat(4,1fr)}#cta .nums b{font-size:32px;font-variant-numeric:tabular-nums}#cta #cp{font-size:16px;color:var(--soft);margin:14px auto 0}
+#cta{text-align:center;padding:22px 0 6px}#cta p{margin:0 auto 18px;font-size:20px;text-wrap:balance}#cta p b{display:block;font:800 28px/1.25 Bri,sans-serif;color:var(--win)}#cta .nums{grid-template-columns:repeat(4,1fr)}#cta .nums b{font-size:32px;font-variant-numeric:tabular-nums}#mus{width:100%;margin-top:14px;min-height:56px}#cta #cp{font-size:16px;color:var(--soft);margin:14px auto 0}
 #gate{text-align:center;padding:26px 8px 4px}#gate p{margin:0 auto 18px;max-width:22em;font-size:19px;text-wrap:balance}#gate .b{width:100%;max-width:340px;min-height:62px;font:800 24px/1 Bri,sans-serif}#gate #gm{margin:14px auto 0;font-size:15px;color:var(--soft)}
 #ins{background:var(--wall2);border-radius:12px;padding:16px;text-align:left;margin-top:12px}#ins p{font:800 20px/1.2 Bri,sans-serif;margin:0 0 10px}#ins label{display:block;font-size:15px;color:var(--soft);margin:8px 0 4px}
 #ins input,#ins select{width:100%;min-height:48px;border:0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font:17px Atk,sans-serif}#ins input:focus-visible,#ins select:focus-visible{outline:3px solid var(--pink)}
@@ -324,9 +324,18 @@ $('ins').onsubmit=e=>{e.preventDefault();const n=$('nom').value.replace(/[^\p{L}
 $('go').onclick=()=>{const g=G();if(!g.ini){g.ini=Date.now();mide('empezar '+NIV[S.l].toLowerCase(),'El número del día');save();pip(660,.12);pinta();guia();billete();const b=$('tiles').querySelector('.t');b&&b.focus({preventScroll:true})}};
 const mide=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:'número del día: '+p,title:t,event:true})}catch(e){}};
 const espera=()=>!DEMO&&Date.now()<ESTRENO&&!/[?&]ensayo/.test(location.search);
+/* música de la espera: original, en bucle; empieza al tocar la página, y Raspas la baila */
+let mq,mc,mg,m0=0;const PUL=60/116,LAR=64*PUL;
+const suena=async on=>{const b=$('mus');if(on&&!mq){b.textContent='🎵 Afinando…';try{mc=new(window.AudioContext||window.webkitAudioContext)();mc.resume();mg=mc.createGain();mg.connect(mc.destination);const u=await mc.decodeAudioData(await(await fetch('audio/espera.mp3')).arrayBuffer());mq=mc.createBufferSource();mq.buffer=u;mq.loop=true;mq.loopStart=.1;mq.loopEnd=.1+LAR;mq.connect(mg);mq.start(0,.1);m0=mc.currentTime;if(!calm)baila()}catch(e){mq=null;on=false}}
+ if(mc){if(on){mc.resume();mg.gain.setTargetAtTime(.5,mc.currentTime,.15)}else mc.suspend()}
+ b.setAttribute('aria-pressed',on);b.textContent=on?'⏸ Parar la música':'🎵 Pon música a la espera'};
+const baila=()=>{if(mc.state=='running'){const p=(mc.currentTime-m0)/PUL,f=p%1,h=Math.abs(Math.sin(p*Math.PI));$('body').setAttribute('transform',`rotate(${5*Math.sin(p*Math.PI)}) translate(0 ${-5*h}) scale(${1+.05*(1-h)} ${1-.06*(1-h)})`);$('ropa').setAttribute('transform',`skewX(${1.6*Math.sin(p*Math.PI)})`);$('moon').setAttribute('transform',`translate(${314*(1-(1+.025*Math.exp(-f*5)))} ${112*(1-(1+.025*Math.exp(-f*5)))}) scale(${1+.025*Math.exp(-f*5)})`)}requestAnimationFrame(baila)};
+const musica=()=>{const pri=e=>{if(e.target.closest('a,summary,#mus'))return;fin();suena(true)},fin=()=>document.removeEventListener('click',pri);document.addEventListener('click',pri);
+ $('mus').onclick=()=>{fin();suena($('mus').getAttribute('aria-pressed')!='true')};
+ document.addEventListener('visibilitychange',()=>{if(mc){if(document.hidden)mc.suspend();else if($('mus').getAttribute('aria-pressed')=='true')mc.resume()}})};
 const cuenta=()=>{const q=Math.max(0,Math.ceil((ESTRENO-Date.now())/1000));$('cn').innerHTML=[[Math.floor(q/86400),'días'],[Math.floor(q/3600)%24,'horas'],[Math.floor(q/60)%60,'min'],[q%60,'s']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');if(!q)location.reload()};
 /* ---------- arranque ---------- */
-const arranca=x=>{load();if(espera()){$('cta').hidden=false;for(const i of['lv','gate','play','win','test','cup'])$(i).hidden=true;document.body.dataset.l=2;$('obj').textContent='?';$('sub').textContent='Estreno: 1 de enero';$('sct').textContent='Raspas, un gato naranja, espera en el tejado a que salga la luna';pon(...POS[0]);cuenta();setInterval(cuenta,1000);return}if(x&&x.libre)libre=x.libre;if(S.dia!=D){S.dia=D;S.l=0;S.g=[null,null,null]}if(S.ult<D-1)S.racha=0;quien();
+const arranca=x=>{load();if(espera()){$('cta').hidden=false;for(const i of['lv','gate','play','win','test','cup','snd'])$(i).hidden=true;document.body.dataset.l=2;$('obj').textContent='?';$('sub').textContent='Estreno: 1 de enero';$('sct').textContent='Raspas, un gato naranja, espera en el tejado a que salga la luna';pon(...POS[0]);cuenta();setInterval(cuenta,1000);musica();return}if(x&&x.libre)libre=x.libre;if(S.dia!=D){S.dia=D;S.l=0;S.g=[null,null,null]}if(S.ult<D-1)S.racha=0;quien();
  let z=7;const az=()=>(z=(z*16807)%2147483647)/2147483647;$('star').innerHTML=Array.from({length:70},()=>`<circle cx="${(az()*1500-550).toFixed(0)}" cy="${(az()*150-30).toFixed(0)}" r="${(az()*1.100+.4).toFixed(1)}"/>`).join('');
  $('test').hidden=!(DEMO||prueba());const g=G();en=POS[g.fin==1?3:g.fin?0:Math.min(2,g.h.length)];pon(...en);pinta();guia();if(!DEMO)envia()};
 $('tiles').onclick=e=>{const b=e.target.closest('.t');if(b&&!tapado)toca(+b.dataset.i)};
