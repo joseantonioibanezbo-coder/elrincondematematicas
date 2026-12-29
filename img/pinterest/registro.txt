@@ -42,3 +42,5 @@ pdf/6prim-u3-ficha-numeros-enteros.pdf | publicado | 247979523229993443
 pdf/6prim-u4-ficha-angulos-movimientos-y-semejanza.pdf | anterior | 
 pdf/2eso-u5-ficha-ecuaciones.pdf | publicado | 247979523229995839
 pdf/4eso-u1-ficha-numeros-reales-porcentajes.pdf | publicado | 247979523230060085
+pdf/6prim-u5-ficha-fracciones-operaciones.pdf | publicado | 247979523230129169
+pdf/1bachccss-u3-ficha-polinomios-y-fracciones-algebraicas.pdf | publicado | 247979523230129173
