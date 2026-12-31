@@ -240,6 +240,18 @@ a.hecho::after{content:" ✓";color:#1f8a4c;font-weight:700}.prog{margin-left:8p
 .bz-mio{background:#fff7d6;border:1.5px solid #f0d98a;border-radius:14px;padding:10px 14px;margin:8px 0}
 .bz-rep{margin-top:8px;font:inherit;font-size:14px;font-weight:700;background:none;border:1.5px solid #2f5a46;color:#2f5a46;border-radius:10px;padding:6px 12px;cursor:pointer}
 .bz-repf textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid #c9d3cd;border-radius:10px;min-height:70px;margin-top:8px}
+#bzl .bz-d{border:0;background:none;box-shadow:none;padding:0;margin:0}#bzl .bz-d>summary::before,#bzl .bz-c>summary::before{content:none;display:none}#bzl .bz-c>summary small{font-weight:400;font-family:"Atkinson Hyperlegible",system-ui,sans-serif}
+.bz-d>summary{list-style:none;cursor:pointer}.bz-d>summary::-webkit-details-marker{display:none}
+.bz-d>summary:focus-visible,.bz-c>summary:focus-visible{outline:3px solid #d42a6e;outline-offset:2px}
+.bz-ver{display:inline-block;margin:2px 0 6px;font-size:16px;font-weight:700;background:#2f5a46;color:#fff;border-radius:12px;padding:9px 16px}
+.bz-ver::after{content:" ▾"}.bz-d[open]>.bz-ver{background:#eef6f1;color:#2f5a46}.bz-d[open]>.bz-ver::after{content:" ▴"}
+.bz-ver .no,.bz-d[open]>.bz-ver .si{display:none}.bz-d[open]>.bz-ver .no{display:inline}
+.bz-c{padding:0;margin:8px 0}
+.bz-c>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 16px}.bz-c>summary::-webkit-details-marker{display:none}
+.bz-c>summary>span{flex:1;min-width:0}.bz-c>summary small{display:block;color:var(--muted,#667);font-size:15px;line-height:1.35}
+.bz-c>summary::after{content:"▾";color:#2f5a46;font-size:20px;font-weight:700}.bz-c[open]>summary::after{content:"▴"}
+.bz-c[open]>summary small{display:none}.bz-in{padding:0 16px 14px}
+.bz-mas{font-size:16px;margin:20px 0 6px;color:#2f5a46;font-weight:700}
 .bz-vacio{color:var(--muted,#667);text-align:center;padding:20px}
 </style>
 <h1>📬 Buzón de dudas y sugerencias</h1>
@@ -265,13 +277,24 @@ let cid='';try{cid=localStorage.getItem('bz_cid')||'';if(!cid){cid=Array.from(cr
 const ERR={nombre:'Escribe solo tu nombre de pila (letras, de 2 a 20).',texto:'Escribe un poco más tu mensaje.',muchos:'Has enviado varios mensajes seguidos. Espera un rato, por favor.',hilo:'Esa conversación ya no admite respuestas.'};
 function fecha(f){const s=String(f||''),m=s.match(/^(\d{4})-(\d\d)-(\d\d)/);if(m)return (+m[3])+'/'+(+m[2])+'/'+m[1];const t=new Date(s);return isNaN(t)?'':t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear()}
 function video(v){if(!v)return'';return '<a class="bz-v" href="'+esc(v)+'" target="_blank" rel="noopener">▶️ Ver el vídeo</a>'}
-function msg(m,yo){let h='<p class="bz-q"><b>'+esc(m.nombre)+'</b>'+(m.curso?' · '+esc(m.curso):'')+' <span class="bz-meta">'+fecha(m.fecha)+'</span><br>'+esc(m.texto)+'</p>';
- if(m.resp||m.video)h+='<div class="bz-a"><b>José Antonio responde:</b><br>'+esc(m.resp)+(m.video?'<br>'+video(m.video):'')+'</div>';return h}
+function preg(m,cab){return '<p class="bz-q">'+(cab?'<b>'+esc(m.nombre)+'</b>'+(m.curso?' · '+esc(m.curso):'')+' ':'')+'<span class="bz-meta">'+fecha(m.fecha)+'</span><br>'+esc(m.texto)+'</p>'}
+function resp(m){return m.resp||m.video?'<div class="bz-a"><b>José Antonio responde:</b><br>'+esc(m.resp)+(m.video?'<br>'+video(m.video):'')+'</div>':''}
+function msg(m){return preg(m,1)+resp(m)}
+// Resumen de una línea: sin el saludo, la primera frase y como mucho 80 letras (31 dic 2026)
+function resumen(t){let s=String(t||'').replace(/\s+/g,' ').trim();const q=s.replace(/^[¡!]*(hola|buenas( tardes| noches)?|buenos d[ií]as)\b[^,.!:;?]{0,25}[,.!:;]+\s*/i,'');if(q.length>12)s=q;
+ const f=s.match(/^.{15,80}?[.?!](?=\s|$)/);if(f)s=f[0];else if(s.length>80)s=s.slice(0,80).replace(/\s+\S*$/,'')+'…';return s.replace(/^([¿¡]?)(.)/,(_,x,y)=>x+y.toUpperCase())}
+const cont=h=>'<button class="bz-rep" data-h="'+esc(h.id)+'">↩️ Contestar</button><div class="bz-repf" id="rf'+esc(h.id)+'"></div>';
+const sigue=h=>h.sig.length?'<div class="bz-sig">'+h.sig.map(s=>msg(s)).join('')+'</div>':'';
+// Los dos primeros, con la pregunta entera y la respuesta tras un botón; del tercero en adelante, plegados (31 dic 2026)
+function entero(h){const a=resp(h),n=h.sig.length,t=a?(n?'la respuesta y '+(n>1?n+' mensajes más':'1 mensaje más'):'la respuesta'):n>1?n+' mensajes más':'1 mensaje más';
+ return '<div class="bz-hilo" id="h'+esc(h.id)+'">'+preg(h,1)+(a||n?'<details class="bz-d"><summary class="bz-ver"><span class="si">💬 Ver '+t+'</span><span class="no">Ocultar</span></summary>'+a+sigue(h)+'</details>':'<p class="bz-meta">⏳ Respuesta pendiente</p>')+cont(h)+'</div>'}
+function corto(h){return '<details class="bz-hilo bz-c" id="h'+esc(h.id)+'"><summary><span><b>'+esc(h.nombre)+'</b>'+(h.curso?' · '+esc(h.curso):'')+(resp(h)?' <span class="bz-meta">✅ respondida</span>':'')+'<small>'+esc(resumen(h.texto))+'</small></span></summary><div class="bz-in">'+preg(h,0)+resp(h)+sigue(h)+cont(h)+'</div></details>'}
 async function cargar(){
  try{const r=await (await fetch(U+'?action=buz_list&cid='+encodeURIComponent(cid))).json();
   const mios=(r.mios||[]);$('bzmios').innerHTML=mios.length?'<h2>📨 Tus mensajes en revisión</h2>'+mios.map(m=>'<div class="bz-mio">'+esc(m.texto)+'<div class="bz-meta">Enviado el '+fecha(m.fecha)+' · pendiente de revisión</div></div>').join(''):'';
   const hs=r.hilos||[];
-  $('bzl').innerHTML=hs.length?hs.map(h=>'<div class="bz-hilo" id="h'+h.id+'">'+msg(h)+(h.sig.length?'<div class="bz-sig">'+h.sig.map(s=>msg(s)).join('')+'</div>':'')+'<button class="bz-rep" data-h="'+h.id+'">↩️ Contestar</button><div class="bz-repf" id="rf'+h.id+'"></div></div>').join(''):'<p class="bz-vacio">Todavía no hay mensajes publicados. ¡Sé el primero!</p>';
+  $('bzl').innerHTML=hs.length?hs.slice(0,2).map(entero).join('')+(hs.length>2?'<p class="bz-mas">Más dudas y sugerencias · toca una para verla entera</p>'+hs.slice(2).map(corto).join(''):''):'<p class="bz-vacio">Todavía no hay mensajes publicados. ¡Sé el primero!</p>';
+  const d=/^#h\w+$/.test(location.hash)&&$(location.hash.slice(1));if(d){if(d.tagName==='DETAILS')d.open=true;else{const x=d.querySelector('details');if(x)x.open=true}d.scrollIntoView()}
  }catch(e){$('bzl').innerHTML='<p class="bz-vacio">No se ha podido cargar el buzón. <button class="bz-rep" onclick="location.reload()">Reintentar</button></p>'}
 }
 async function enviar(nombre,curso,texto,hilo){
