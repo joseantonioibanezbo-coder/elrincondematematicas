@@ -45,3 +45,4 @@ pdf/4eso-u1-ficha-numeros-reales-porcentajes.pdf | publicado | 24797952323006008
 pdf/6prim-u5-ficha-fracciones-operaciones.pdf | publicado | 247979523230129169
 pdf/1bachccss-u3-ficha-polinomios-y-fracciones-algebraicas.pdf | publicado | 247979523230129173
 pdf/4prim-u6-ficha-practica-de-la-division.pdf | publicado | 247979523230199262
+pdf/5prim-u6-ficha-las-fracciones-suma-y-resta.pdf | publicado | 247979523230272364
