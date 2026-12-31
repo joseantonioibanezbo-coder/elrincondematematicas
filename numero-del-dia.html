@@ -116,7 +116,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 
 <style>
 #win{text-align:center;padding-top:16px}
-#win h2{font:800 30px/1.1 Bri,sans-serif;margin:0 0 4px}
+#navw{background:#fff1c2;color:#5a3a00;border:3px solid #e9c46a;border-radius:14px;padding:12px 14px 14px;margin:12px 0;text-align:center;font:16px/1.4 Atk,sans-serif} #navw p{margin:4px 0} #navw .pw{font:800 32px/1.2 Bri,sans-serif;letter-spacing:3px;color:#c8102e;margin:6px 0 10px} #navw a{display:inline-block;text-decoration:none} #win h2{font:800 30px/1.1 Bri,sans-serif;margin:0 0 4px}
 #ws{font-size:34px;line-height:1;color:var(--win);letter-spacing:4px;margin:8px 0}
 .ex{background:#fff;color:var(--ink);border-radius:12px;padding:14px 10px;font:800 clamp(22px,6.6vw,32px)/1.2 Bri,sans-serif;margin:12px 0 8px}
 #alt,#why{margin:8px 0;color:var(--soft)}
@@ -138,6 +138,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 <button class="b y" id="next"></button>
 <div id="sum">
 <h3 id="sh"></h3>
+<div id="navw" hidden></div>
 <div class="nums" id="sn"></div>
 <div id="rk"></div>
 <form id="ins" hidden><p>Entra en la clasificación mundial</p>
@@ -256,7 +257,7 @@ const final=()=>{const g=G(),ok=g.fin==1,sols=busca(g.n.map(v=>({v,p:3,x:''+v}))
  $('next').className='b y';
  const todo=!libre&&falta===undefined;$('sum').hidden=!libre&&!todo;$('free').hidden=!!libre;$('share').hidden=!!libre;$('sn').hidden=!!libre;$('txt').hidden=true;
  if(todo)puesto();$('sh').textContent=libre?'':'Has terminado los tres de hoy';$('sum').style.display=libre?'none':'';
- if(todo){const e=S.g.reduce((a,q)=>a+estr(q),0),m=S.g.reduce((a,q)=>a+q.ms,0);$('sn').innerHTML=[[e+'/9','estrellas'],[reloj(m),'en total'],[S.racha,S.racha==1?'día seguido':'días seguidos']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}};
+ if(todo){const e=S.g.reduce((a,q)=>a+estr(q),0),m=S.g.reduce((a,q)=>a+q.ms,0);$('sn').innerHTML=[[e+'/9','estrellas'],[reloj(m),'en total'],[S.racha,S.racha==1?'día seguido':'días seguidos']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}/* 31 dic 2026 (José Antonio): el 1 ene 2027 el Concurso de Navidad se cruza con el estreno: al completar los tres retos jugando (sin «Me rindo») sale la palabra secreta. */{const nw=$('navw');if(nw){const ok=!libre&&todo&&iso(S.dia)=='2027-01-01'&&S.g.every(q=>q&&q.fin==1);nw.hidden=!ok;if(ok)nw.innerHTML='<p>🎄 <b>Palabra secreta del Concurso de Navidad:</b></p><p class="pw">'+String.fromCharCode(...[90, 117, 121, 102, 126, 14, 5, 17].map((c,i)=>c^((i*7+31)%97)))+'</p><p style="font-size:14px">Para que valga, <b>entra en la clasificación mundial</b> (aquí debajo) con el <b>mismo apodo</b> que usas en el concurso.</p><a class="b y" href="concurso.html">Escríbela en el concurso</a>'}}};
 /* ---------- jugar ---------- */
 const coloca=(ms)=>{const g=G();salta(POS[g.fin==1?3:g.fin?0:Math.min(2,g.h.length)],ms)};
 const racha=()=>{if(S.ult!=S.dia){S.racha=S.ult==S.dia-1?S.racha+1:1;S.ult=S.dia;S.jug++;mide(S.racha>1?'vuelve otro día':'primer día','El número del día');S.mejor=Math.max(S.mejor,S.racha)}};
