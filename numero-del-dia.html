@@ -181,7 +181,7 @@ details li{margin:6px 0}
 <li>Las restas no pueden dar negativo y las divisiones tienen que ser exactas.</li>
 <li>Tres estrellas si lo haces sin pistas, dos con una pista y una con dos o más. </li>
 <li>En la clasificación, cada estrella vale 1 punto en el fácil, 2 en el medio y 3 en el difícil: 18 puntos como mucho al día. Si hay empate, gana quien haya tardado menos. La del mes suma todos los días y empieza de cero cada mes.</li>
-<li>Cada día hay tres retos nuevos: uno fácil, uno medio y uno difícil. Cambian a las 12 de la noche, hora de España. Son los mismos para todo el mundo.</li>
+<li>Los 🤖 son <b>jugadores de práctica</b> del rincón, con nombres de grandes matemáticos: juegan cada día para que siempre tengas a quién ganar. No son personas.</li> <li>Cada día hay tres retos nuevos: uno fácil, uno medio y uno difícil. Cambian a las 12 de la noche, hora de España. Son los mismos para todo el mundo.</li>
 </ul></details>
 <p id="test" hidden>Versión de prueba. <button id="again">Borrar y volver a empezar</button></p>
 <footer id="pie"><a href="entrena.html">Más juegos de matemáticas</a><a href="https://www.youtube.com/@Elrinc%C3%B3ndematem%C3%A1ticas?sub_confirmation=1" target="_blank" rel="noopener">Canal de YouTube</a></footer>
@@ -306,18 +306,25 @@ const ERR={apodo:'Elige otro apodo, por favor.',cogido:'Ese apodo ya lo usa otra
 let enviando=false;
 const envia=async()=>{if(libre||enviando||!S.nom||S.env==S.dia||S.g.some(g=>!g||!g.fin))return;enviando=true;MAL='';puesto();
  try{let x;if(DEMO){S.env=S.dia;x=demo()}else{await billete();const esp=6500-(Date.now()-(+S.tk.split('.')[0]||0));if(esp>0&&esp<7000)await new Promise(z=>setTimeout(z,esp));const c={'+':'s','−':'m','×':'p',':':'d'},q={action:'num_add',d:iso(S.dia),name:S.nom,pais:S.pais,tk:S.tk};S.g.forEach((g,i)=>q['l'+i]=`${g.fin==1?g.h.map(([a,o,b])=>a+c[o]+b).join(','):'r'}~${g.p}~${Math.round(g.ms)}`);x=await pide1(q)}
-  if(Array.isArray(x))MAL='pronto';else if(x.ok){RK=x;S.env=S.dia;if(x.hoy.yo)S.pos=`${x.hoy.yo.q}.º de ${x.hoy.n} en el mundo`}else{MAL=x.err;if(x.err=='apodo'||x.err=='cogido')S.nom='';if(x.err=='billete'||x.err=='tiempo')S.tkd=0}}
+  if(Array.isArray(x))MAL='pronto';else if(x.ok){RK=x=conBots(x);S.env=S.dia;if(x.hoy.yo)S.pos=`${x.hoy.yo.q}.º de ${x.hoy.n} en el mundo`}else{MAL=x.err;if(x.err=='apodo'||x.err=='cogido')S.nom='';if(x.err=='billete'||x.err=='tiempo')S.tkd=0}}
  catch(e){MAL='red'}enviando=false;save();puesto()};
 const puesto=()=>{const r=$('rk'),y=RK&&RK.hoy&&RK.hoy.yo,ya=S.env==S.dia;$('ins').hidden=ya||enviando||!!S.nom;if(!$('ins').hidden)$('pais').value=miPais();
  r.innerHTML=enviando?'Buscando tu puesto…':MAL?`${ERR[MAL]||'No se ha podido guardar.'}${S.nom&&MAL!='tarde'&&MAL!='pronto'?'<br><button data-a="re">Volver a intentarlo</button>':''}`:ya?`<b>${y?`${y.q}.º de ${RK.hoy.n}`:S.pos||'¡Guardado!'}</b>${y?`hoy, con ${y.p} de 18 puntos`:''}<br><button data-a="ver">Ver la clasificación</button>`:''};
+/* 31 dic 2026 (José Antonio): jugadores de práctica 🤖, bien señalados, para que la clasificación tenga vida desde el primer día. No son personas: se añaden aquí, en el navegador, con puntuaciones fijas por día. */
+const BOTS=[['🤖 Pitágoras','GR',.8],['🤖 Hipatia','EG',.75],['🤖 Al-Juarismi','UZ',.65],['🤖 Emmy','DE',.6],['🤖 Ramanujan','IN',.55],['🤖 Sofía K.','RU',.45]];
+const bh=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return h/4294967296};
+const bdia=(b,d)=>{let p=0,ms=0;for(let l=0;l<3;l++){const r=bh(b[0]+d+'n'+l),e=r<b[2]*.55?3:r<b[2]*.55+.3?2:1;p+=e*(l+1);ms+=(25+bh(b[0]+d+'t'+l)*70)*(1+l*.6)/(.6+b[2])*1000}return{p,ms:Math.round(ms)}};
+const conBots=x=>{if(!x||!x.ok||!x.d||x.d<'2027-01-01')return x;const D0=Date.parse(x.d+'T12:00:00Z'),una=(T,k)=>{if(!T)return T;const L=BOTS.map(b=>{let p=0,ms=0,n=0;const ini=k=='mes'?Math.max(Date.parse(x.d.slice(0,8)+'01T12:00:00Z'),Date.parse('2027-01-01T12:00:00Z')):D0;for(let t=ini;t<=D0;t+=864e5){const r=bdia(b,new Date(t).toISOString().slice(0,10));p+=r.p;ms+=r.ms;n++}return{n:b[0],c:b[1],p,ms,k:n,bot:1}});
+ const A=[...T.top,...L].sort((a,b)=>b.p-a.p||a.ms-b.ms).map((o,i)=>({...o,q:i+1}));let yo=T.yo;if(yo){const e=A.find(o=>o.yo);yo=e||{...yo,q:yo.q+L.filter(o=>o.p>yo.p||(o.p==yo.p&&o.ms<yo.ms)).length}}
+ const pa=new Set(T.top.map(o=>o.c).filter(Boolean));return{...T,top:A.slice(0,10),yo,n:T.n+L.length,paises:(T.paises||0)+L.filter(o=>!pa.has(o.c)).length,bots:L.length}};return{...x,hoy:una(x.hoy,'hoy'),mes:una(x.mes,'mes')}};
 const lista=()=>{const T=RK&&RK[TAB];$('tb').innerHTML=[['hoy','Hoy'],['mes','Este mes'],...(CLASE&&!DEMO?[['clase','Clase '+CLASE]]:[])].map(([k,n])=>`<button data-t="${k}" aria-pressed="${k==TAB}">${esc(n)}</button>`).join('');
  $('dl').innerHTML='';$('df').textContent=DEMO?'Ejemplo con jugadores inventados. En la web saldrán los de verdad.':'';
  if(!T){$('dn').textContent=RK===null?'Cargando…':RK===0?'La clasificación se abre muy pronto. Ve practicando.':'No se ha podido cargar. Inténtalo dentro de un rato.';return}
  if(!T.n){$('dn').textContent='Aún no hay nadie. ¡Sé el primero en llegar a la luna!';return}
- $('dn').textContent=`${T.n} ${T.n==1?'jugador':'jugadores'}`+(T.paises>1?` de ${T.paises} países`:'');
+ $('dn').textContent=`${T.n} ${T.n==1?'jugador':'jugadores'}`+(T.paises>1?` de ${T.paises} países`:'')+(T.bots?` (con ${T.bots} 🤖 de práctica)`:'');
  const f=(x,l)=>`<li class="${x.yo?'yo':''}${l?' lej':''}"><span class="q">${x.q<4?['🥇','🥈','🥉'][x.q-1]:x.q}</span><span class="f">${band(x.c)}</span><span class="n">${esc(x.n)}</span><span class="p"><b>${x.p}</b> ${x.p==1?'punto':'puntos'}<small>${TAB=='hoy'?reloj(x.ms):x.k==1?'1 día':x.k+' días'}</small></span></li>`;
  $('dl').innerHTML=T.top.map(x=>f(x)).join('')+(T.yo&&T.yo.q>10?f(T.yo,1):'')};
-const verRk=async()=>{TAB=S.env==S.dia||TAB!='hoy'?TAB:'hoy';lista();if(!$('dlg').open)$('dlg').showModal();if(DEMO){RK=demo();lista();return}try{const x=await pide1({action:'num_top',d:iso(D)});if(x.ok)RK=x;else if(!RK)RK=Array.isArray(x)?0:false}catch(e){if(!RK)RK=false}lista()};
+const verRk=async()=>{TAB=S.env==S.dia||TAB!='hoy'?TAB:'hoy';lista();if(!$('dlg').open)$('dlg').showModal();if(DEMO){RK=demo();lista();return}try{const x=await pide1({action:'num_top',d:iso(D)});if(x.ok)RK=conBots(x);else if(!RK)RK=Array.isArray(x)?0:false}catch(e){if(!RK)RK=false}lista()};
 $('cup').onclick=verRk;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
 $('tb').onclick=e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;lista()}};
 $('rk').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.a=='re'?envia():verRk()};
