@@ -151,7 +151,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 </div>
 </section>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt">Clasificación mundial</h2><button class="ic" id="dx" aria-label="Cerrar"><svg viewBox="0 0 24 24" stroke="#fff" stroke-width="2.500" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="tb" id="tb" role="group" aria-label="Qué clasificación"></div><p id="dn"></p><ol id="dl"></ol><p id="df"></p></dialog>
+<div class="tb" id="tb" role="group" aria-label="Qué clasificación"></div><p id="dn"></p><ol id="dl"></ol><button id="dm" hidden></button><p id="df"></p></dialog>
 <button id="volver" hidden>Volver al reto de hoy</button>
 
 <style>
@@ -163,6 +163,7 @@ main{max-width:640px;margin:auto;padding:14px 16px calc(28px + env(safe-area-ins
 dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 32px);border:0;border-radius:16px;padding:16px;background:#1d3b59;color:#fff}dialog::backdrop{background:#040d18cc}
 .dh{display:flex;align-items:center;gap:10px}.dh h2{flex:1;font:800 24px/1.1 Bri,sans-serif;margin:0}
 .tb{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:14px 0 10px}.tb button{min-height:44px;border-radius:10px;background:var(--wall2);color:var(--soft);font-weight:700}.tb button[aria-pressed=true]{background:#fff;color:var(--ink)}
+#dm{width:100%;min-height:48px;margin-top:12px;border-radius:10px;background:var(--wall2);color:#fff;font-weight:700}#dm[hidden]{display:none}#dm:focus-visible{outline:3px solid var(--win)}
 #dn,#df{margin:0 0 8px;font-size:15px;color:var(--soft)}#df{margin:12px 0 0}
 #dl{list-style:none;margin:0;padding:0}#dl li{display:grid;grid-template-columns:2.100em 1.700em 1fr auto;gap:6px;align-items:center;min-height:44px;border-top:1px solid #35587c;font-variant-numeric:tabular-nums}#dl li.yo{background:var(--win);color:var(--ink);border-radius:8px;border-color:transparent}#dl li.lej{margin-top:10px}
 #dl .q{font:800 18px Bri,sans-serif;text-align:center}#dl .f{font-size:20px}#dl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}#dl .p{text-align:right;padding-right:8px;line-height:1.15}#dl .p b{font:800 18px Bri,sans-serif}#dl .p small{display:block;font-size:13px;opacity:.85}
@@ -301,7 +302,7 @@ let RK=null,TAB='hoy',MAL='';
 /* sin servidor (versión privada de prueba): jugadores inventados, y se avisa */
 const demo=()=>{const J=[['Nerea_7','ES',18,96],['ElProfeBeto','MX',18,141],['Lautaro','AR',17,120],['martina.r','CL',16,188],['Yeray','ES',16,240],['Killa','PE',15,205],['Dani 2B','ES',13,176],['Valen','CO',12,300],['Zoe','FR',11,260],['Toni','ES',9,310],['Aitana','ES',8,280],['Rubén M','EC',6,420]],
  yo=S.env==S.dia?[S.nom,S.pais,S.g.reduce((a,g,i)=>a+(g&&g.fin?estr(g)*(i+1):0),0),S.g.reduce((a,g)=>a+(g?g.ms:0),0)/1000,1]:null,
- T=k=>{const L=[...J.map(x=>[x[0],x[1],x[2]*k-(k>1?x[3]%9:0),x[3]*k,0]),...(yo?[yo]:[])].sort((a,b)=>b[2]-a[2]||a[3]-b[3]).map((x,i)=>({q:i+1,n:x[0],c:x[1],p:x[2],ms:x[3]*1000,k:x[4]?1:k,yo:x[4]}));return{top:L.slice(0,10),n:L.length,paises:new Set(L.map(x=>x.c).filter(Boolean)).size,yo:L.find(x=>x.yo)||null}};return{ok:true,hoy:T(1),mes:T(9),clase:null}};
+ T=k=>{const L=[...J.map(x=>[x[0],x[1],x[2]*k-(k>1?x[3]%9:0),x[3]*k,0]),...(yo?[yo]:[])].sort((a,b)=>b[2]-a[2]||a[3]-b[3]).map((x,i)=>({q:i+1,n:x[0],c:x[1],p:x[2],ms:x[3]*1000,k:x[4]?1:k,yo:x[4]}));return{top:L,n:L.length,paises:new Set(L.map(x=>x.c).filter(Boolean)).size,yo:L.find(x=>x.yo)||null}};return{ok:true,hoy:T(1),mes:T(9),clase:null}};
 const ERR={apodo:'Elige otro apodo, por favor.',cogido:'Ese apodo ya lo usa otra persona. Prueba con otro.',tarde:'Este reto ya se ha cerrado.',red:'No se ha podido conectar con la clasificación.',pronto:'Apodo guardado. La clasificación se abre muy pronto y entrarás en ella al volver a esta página hoy.'};
 let enviando=false;
 const envia=async()=>{if(libre||enviando||!S.nom||S.env==S.dia||S.g.some(g=>!g||!g.fin))return;enviando=true;MAL='';puesto();
@@ -316,17 +317,21 @@ const bh=t=>{let h=2166136261;for(const c of t)h=Math.imul(h^c.charCodeAt(0),167
 const bdia=(b,d)=>{let p=0,ms=0;for(let l=0;l<3;l++){const r=bh(b[0]+d+'n'+l),e=r<b[2]*.55?3:r<b[2]*.55+.3?2:1;p+=e*(l+1);ms+=(25+bh(b[0]+d+'t'+l)*70)*(1+l*.6)/(.6+b[2])*1000}return{p,ms:Math.round(ms)}};
 const conBots=x=>{if(!x||!x.ok||!x.d||x.d<'2027-01-01')return x;const D0=Date.parse(x.d+'T12:00:00Z'),una=(T,k)=>{if(!T)return T;const L=BOTS.map(b=>{let p=0,ms=0,n=0;const ini=k=='mes'?Math.max(Date.parse(x.d.slice(0,8)+'01T12:00:00Z'),Date.parse('2027-01-01T12:00:00Z')):D0;for(let t=ini;t<=D0;t+=864e5){const r=bdia(b,new Date(t).toISOString().slice(0,10));p+=r.p;ms+=r.ms;n++}return{n:b[0],c:b[1],p,ms,k:n,bot:1}});
  const A=[...T.top,...L].sort((a,b)=>b.p-a.p||a.ms-b.ms).map((o,i)=>({...o,q:i+1}));let yo=T.yo;if(yo){const e=A.find(o=>o.yo);yo=e||{...yo,q:yo.q+L.filter(o=>o.p>yo.p||(o.p==yo.p&&o.ms<yo.ms)).length}}
- const pa=new Set(T.top.map(o=>o.c).filter(Boolean));return{...T,top:A.slice(0,10),yo,n:T.n+L.length,paises:(T.paises||0)+L.filter(o=>!pa.has(o.c)).length,bots:L.length}};return{...x,hoy:una(x.hoy,'hoy'),mes:una(x.mes,'mes')}};
+ const pa=new Set(T.top.map(o=>o.c).filter(Boolean));return{...T,top:A,yo,n:T.n+L.length,paises:(T.paises||0)+L.filter(o=>!pa.has(o.c)).length,bots:L.length}};return{...x,hoy:una(x.hoy,'hoy'),mes:una(x.mes,'mes')}};
+let VEN=10;
 const lista=()=>{const T=RK&&RK[TAB];$('tb').innerHTML=[['hoy','Hoy'],['mes','Este mes'],...(CLASE&&!DEMO?[['clase','Clase '+CLASE]]:[])].map(([k,n])=>`<button data-t="${k}" aria-pressed="${k==TAB}">${esc(n)}</button>`).join('');
- $('dl').innerHTML='';$('df').textContent=DEMO?'Ejemplo con jugadores inventados. En la web saldrán los de verdad.':'';
+ $('dl').innerHTML='';$('dm').hidden=true;$('df').textContent=DEMO?'Ejemplo con jugadores inventados. En la web saldrán los de verdad.':'';
  if(!T){$('dn').textContent=RK===null?'Cargando…':RK===0?'La clasificación se abre muy pronto. Ve practicando.':'No se ha podido cargar. Inténtalo dentro de un rato.';return}
  if(!T.n){$('dn').textContent='Aún no hay nadie. ¡Sé el primero en llegar a la luna!';return}
  $('dn').textContent=`${T.n} ${T.n==1?'jugador':'jugadores'}`+(T.paises>1?` de ${T.paises} países`:'')+(T.bots?` (con ${T.bots} 🤖 de práctica)`:'');
  const f=(x,l)=>`<li class="${x.yo?'yo':''}${l?' lej':''}"><span class="q">${x.q<4?['🥇','🥈','🥉'][x.q-1]:x.q}</span><span class="f">${band(x.c)}</span><span class="n">${esc(x.n)}</span><span class="p"><b>${x.p}</b> ${x.p==1?'punto':'puntos'}<small>${TAB=='hoy'?reloj(x.ms):x.k==1?'1 día':x.k+' días'}</small></span></li>`;
- $('dl').innerHTML=T.top.map(x=>f(x)).join('')+(T.yo&&T.yo.q>10?f(T.yo,1):'')};
-const verRk=async()=>{TAB=S.env==S.dia||TAB!='hoy'?TAB:'hoy';lista();if(!$('dlg').open)$('dlg').showModal();if(DEMO){RK=demo();lista();return}try{const x=await pide1({action:'num_top',d:iso(D)});if(x.ok)RK=conBots(x);else if(!RK)RK=Array.isArray(x)?0:false}catch(e){if(!RK)RK=false}lista()};
+ /* 1 ene 2027 (José Antonio): de 10 en 10. El botón solo sale si el servidor (v17) manda a todos; con el v16, los 10 primeros como antes. */
+ const todos=T.top.length>=Math.min(T.n,500),v=todos?Math.min(VEN,T.top.length):10,A=T.top.slice(0,v);
+ $('dl').innerHTML=A.map(x=>f(x)).join('')+(T.yo&&T.yo.q>v?f(T.yo,1):'');$('dm').hidden=!todos||T.top.length<=10;$('dm').textContent=v<T.top.length?`Ver ${Math.min(10,T.top.length-v)} más (van ${v} de ${T.n})`:'Volver a los 10 primeros'};
+$('dm').onclick=()=>{const t=RK[TAB].top.length;VEN=VEN<t?VEN+10:10;lista();if(VEN==10)$('dlg').scrollTop=0};
+const verRk=async()=>{VEN=10;TAB=S.env==S.dia||TAB!='hoy'?TAB:'hoy';lista();if(!$('dlg').open)$('dlg').showModal();if(DEMO){RK=demo();lista();return}try{const x=await pide1({action:'num_top',d:iso(D)});if(x.ok)RK=conBots(x);else if(!RK)RK=Array.isArray(x)?0:false}catch(e){if(!RK)RK=false}lista()};
 $('cup').onclick=verRk;$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
-$('tb').onclick=e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;lista()}};
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.t;VEN=10;lista()}};
 $('rk').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.a=='re'?envia():verRk()};
 $('ins').onsubmit=e=>{e.preventDefault();const n=$('nom').value.replace(/[^\p{L}\p{N} _.-]/gu,'').replace(/^[\s.-]+/,'').trim().slice(0,14);if(n.length<2){MAL='';$('rk').textContent='Escribe un apodo de al menos 2 letras.';$('nom').focus();return}S.nom=n;S.pais=$('pais').value;save();envia()};
 $('go').onclick=()=>{const g=G();if(!g.ini){g.ini=Date.now();mide('empezar '+NIV[S.l].toLowerCase(),'El número del día');save();pip(660,.12);pinta();guia();billete();const b=$('tiles').querySelector('.t');b&&b.focus({preventScroll:true})}};
